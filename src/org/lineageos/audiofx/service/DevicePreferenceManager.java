@@ -212,6 +212,9 @@ public class DevicePreferenceManager
         }
 
         final SharedPreferences globalPrefs = Constants.getGlobalPrefs(mContext);
+        // Devices can ship with the effects off; the presets below are still prepared.
+        final boolean enabledByDefault =
+                mContext.getResources().getBoolean(R.bool.config_audiofxEnabledByDefault);
 
         // set up the builtin speaker configuration
         final String smallSpeakers = getNonLocalizedString(R.string.small_speakers);
@@ -223,7 +226,7 @@ public class DevicePreferenceManager
         // bass boost: 15%  virtualizer: 20%  preset: FLAT
         int flat = findInList(getNonLocalizedString(R.string.flat), presetNames);
         prefsFor(DEVICE_HEADSET).edit()
-                .putBoolean(DEVICE_AUDIOFX_GLOBAL_ENABLE, true)
+                .putBoolean(DEVICE_AUDIOFX_GLOBAL_ENABLE, enabledByDefault)
                 .putBoolean(DEVICE_AUDIOFX_BASS_ENABLE, true)
                 .putString(DEVICE_AUDIOFX_BASS_STRENGTH, "150")
                 .putBoolean(DEVICE_AUDIOFX_VIRTUALIZER_ENABLE, true)
@@ -253,7 +256,7 @@ public class DevicePreferenceManager
         int idx = findInList(smallSpeakers, presetNames);
         if (idx >= 0) {
             speakerPrefs.edit()
-                    .putBoolean(DEVICE_AUDIOFX_GLOBAL_ENABLE, true)
+                    .putBoolean(DEVICE_AUDIOFX_GLOBAL_ENABLE, enabledByDefault)
                     .putString(DEVICE_AUDIOFX_EQ_PRESET, String.valueOf(idx))
                     .apply();
         }

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- Whether the audio effects (equalizer preset, bass boost, virtualizer) are turned on
+         for the speaker and headphones the first time AudioFX sets up its defaults. -->
+    <bool name="config_audiofxEnabledByDefault">true</bool>
+</resources>
